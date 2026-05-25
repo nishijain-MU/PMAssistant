@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>PM Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#050510;overflow:hidden;color:#fff;height:100vh;width:100vw}
+
+/* ─── HERO ─── */
+#hero{
+  position:fixed;inset:0;z-index:10;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
+  overflow:hidden;
+  transition:transform 0.75s cubic-bezier(0.76,0,0.24,1), opacity 0.75s ease;
+}
+#hero.slide-away{
+  transform:translateY(-100%);
+  opacity:0;
+  pointer-events:none;
+}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.hero-title{
+  font-size:clamp(56px,11vw,104px);font-weight:700;letter-spacing:-5px;line-height:0.95;
+  color:#fff;position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.1s forwards;
+}
+.hero-sub{
+  font-size:17px;color:rgba(255,255,255,0.38);margin-top:22px;max-width:420px;
+  line-height:1.65;position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.3s forwards;
+}
+.hero-cta{
+  margin-top:40px;position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.5s forwards;
+  display:flex;gap:12px;
+}
+.btn-primary{
+  background:#fff;color:#050510;border:none;padding:13px 32px;
+  border-radius:99px;font-size:15px;font-weight:600;cursor:pointer;
+  transition:opacity .15s,transform .15s;letter-spacing:-0.2px;
+}
+.btn-primary:hover{opacity:0.88;transform:translateY(-1px)}
+.btn-outline{
+  background:transparent;color:rgba(255,255,255,0.55);
+  border:1px solid rgba(255,255,255,0.18);padding:13px 26px;
+  border-radius:99px;font-size:15px;font-weight:500;cursor:pointer;
+  transition:all .15s;letter-spacing:-0.2px;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.38);color:#fff}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* ─── DASHBOARD ─── */
+#dashboard{
+  position:fixed;inset:0;z-index:5;
+  background:#0a0a18;
+  transform:translateY(100%);
+  transition:transform 0.75s cubic-bezier(0.76,0,0.24,1);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+}
+#dashboard.slide-in{
+  transform:translateY(0);
+}
+
+/* TOPBAR */
+#topbar{
+  display:flex;align-items:center;padding:0 20px;height:52px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  background:#0a0a18;flex-shrink:0;
+}
+.hamburger{
+  width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.1);
+  background:none;color:rgba(255,255,255,0.55);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .12s;flex-shrink:0;
+}
+.hamburger:hover{background:rgba(255,255,255,0.07);color:#fff}
+.logo{font-size:14px;font-weight:600;color:#fff;margin-left:12px;letter-spacing:-0.4px}
+.logo span{color:rgba(255,255,255,0.3)}
+.v-badge{
+  font-size:9px;padding:2px 7px;border-radius:99px;
+  background:rgba(56,132,220,0.2);color:#85b7eb;margin-left:7px;
+}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:32px;height:32px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);
+  background:none;color:rgba(255,255,255,0.35);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .12s;
+}
+.icon-btn:hover{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.8)}
+.avatar-btn{
+  width:30px;height:30px;border-radius:50%;
+  background:rgba(56,132,220,0.2);border:1px solid rgba(56,132,220,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#85b7eb;font-weight:600;cursor:pointer;
+}
+
+/* SHELL */
+#shell{display:flex;flex:1;overflow:hidden}
+
+/* SIDEBAR */
+#sidebar{
+  width:220px;background:#07071a;
+  border-right:1px solid rgba(255,255,255,0.06);
+  padding:14px 0;overflow-y:auto;flex-shrink:0;
+  transition:margin-left .25s ease;
+}
+#sidebar.closed{margin-left:-220px}
+#sidebar::-webkit-scrollbar{width:2px}
+#sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08)}
+
+.sb-section{padding:0 10px 14px}
+.sb-label{
+  font-size:9px;font-weight:600;color:rgba(255,255,255,0.2);
+  text-transform:uppercase;letter-spacing:.1em;padding:0 8px;margin-bottom:4px;
+}
+.sb-btn{
+  display:flex;align-items:center;gap:8px;width:100%;padding:7px 10px;
+  border-radius:8px;border:none;background:none;cursor:pointer;
+  font-size:12px;color:rgba(255,255,255,0.4);text-align:left;
+  font-family:'Inter',sans-serif;transition:all .1s;
+}
+.sb-btn:hover{background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.85)}
+.sb-divider{height:1px;background:rgba(255,255,255,0.05);margin:2px 10px 14px}
+.sb-btn.danger{color:rgba(248,113,113,0.5)}
+.sb-btn.danger:hover{color:rgb(248,113,113);background:rgba(248,113,113,0.07)}
+.sb-btn.blue{color:rgba(96,165,250,0.5)}
+.sb-btn.blue:hover{color:rgb(96,165,250);background:rgba(96,165,250,0.07)}
+
+/* CHAT */
+#chat-col{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+
+#msgs{
+  flex:1;overflow-y:auto;padding:20px 24px;
+  display:flex;flex-direction:column;gap:14px;
+}
+#msgs::-webkit-scrollbar{width:3px}
+#msgs::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:2px}
+
+.msg-row{display:flex;gap:10px;align-items:flex-start;opacity:0;animation:msgIn .35s forwards}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg-row.user{flex-direction:row-reverse}
+.av{
+  width:28px;height:28px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+}
+.av.ai{background:rgba(56,132,220,0.12);border:1px solid rgba(56,132,220,0.2);color:#85b7eb}
+.av.user{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.4)}
+.bubble{
+  max-width:80%;font-size:13px;line-height:1.7;
+  padding:11px 15px;border-radius:12px;white-space:pre-wrap;
+  position:relative;
+}
+.bubble.ai{
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.78);
+  border:1px solid rgba(255,255,255,0.07);border-radius:4px 12px 12px 12px;
+}
+.bubble.user{
+  background:rgba(56,132,220,0.14);color:#b5d4f4;
+  border:1px solid rgba(56,132,220,0.2);border-radius:12px 4px 12px 12px;
+}
+.copy-btn{
+  position:absolute;top:7px;right:7px;font-size:10px;padding:2px 7px;
+  border-radius:5px;border:1px solid rgba(255,255,255,0.08);
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.25);
+  cursor:pointer;opacity:0;transition:opacity .12s;
+  font-family:'Inter',sans-serif;
+}
+.bubble:hover .copy-btn{opacity:1}
+.typing-dots{display:inline-flex;gap:4px;align-items:center;padding:3px 0}
+.typing-dots span{
+  width:5px;height:5px;border-radius:50%;
+  background:rgba(255,255,255,0.25);animation:blink 1.2s infinite;
+}
+.typing-dots span:nth-child(2){animation-delay:.2s}
+.typing-dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
+
+#qps{
+  display:flex;gap:6px;flex-wrap:wrap;
+  padding:0 24px 10px;flex-shrink:0;
+}
+.qp{
+  font-size:11px;padding:5px 11px;border-radius:99px;
+  border:1px solid rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);
+  cursor:pointer;white-space:nowrap;transition:all .12s;
+  font-family:'Inter',sans-serif;
+}
+.qp:hover{border-color:rgba(56,132,220,0.4);color:#85b7eb;background:rgba(56,132,220,0.08)}
+
+#inp-row{
+  padding:10px 24px 12px;
+  border-top:1px solid rgba(255,255,255,0.06);
+  display:flex;gap:8px;align-items:flex-end;flex-shrink:0;
+}
+#inp{
+  flex:1;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.09);border-radius:12px;
+  padding:10px 14px;font-size:13px;font-family:'Inter',sans-serif;
+  resize:none;min-height:44px;max-height:108px;
+  color:rgba(255,255,255,0.85);outline:none;line-height:1.55;
+}
+#inp::placeholder{color:rgba(255,255,255,0.18)}
+#inp:focus{border-color:rgba(56,132,220,0.35)}
+.hint{font-size:10px;color:rgba(255,255,255,0.15);white-space:nowrap;padding-bottom:12px}
+#send-btn{
+  width:42px;height:42px;border-radius:10px;border:none;
+  background:rgba(56,132,220,0.85);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:background .12s;
+}
+#send-btn:hover{background:#378add}
+#send-btn:disabled{opacity:.4;cursor:not-allowed}
+
+#export-bar{
+  display:flex;align-items:center;padding:8px 24px;
+  border-top:1px solid rgba(255,255,255,0.05);
+  background:#07071a;flex-shrink:0;
+}
+.exp-label{font-size:11px;color:rgba(255,255,255,0.18);margin-right:auto}
+.exp-btn{
+  font-size:11px;padding:4px 11px;border-radius:6px;
+  border:1px solid rgba(255,255,255,0.09);
+  background:none;color:rgba(255,255,255,0.3);
+  cursor:pointer;margin-left:6px;transition:all .12s;
+  font-family:'Inter',sans-serif;
+}
+.exp-btn:hover{color:rgba(255,255,255,0.75);border-color:rgba(255,255,255,0.2)}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <canvas id="heroCanvas"></canvas>
+
+  <h1 class="hero-title">PM Assistant</h1>
+  <p class="hero-sub">Your AI workspace for PRDs, user stories, system prompts, and evals.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="openDashboard()">Open dashboard</button>
+    <button class="btn-outline" onclick="openDashboard()">See how it works</button>
+  </div>
+</section>
+
+<!-- ═══ DASHBOARD ═══ -->
+<section id="dashboard">
+
+  <div id="topbar">
+    <button class="hamburger" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <span class="logo">PM<span> Assistant</span><span class="v-badge">v2</span></span>
+    <div class="topbar-right">
+      <button class="icon-btn" title="Settings">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <div class="avatar-btn">PM</div>
+    </div>
+  </div>
+
+  <div id="shell">
+    <nav id="sidebar">
+      <div class="sb-section">
+        <div class="sb-label">Templates</div>
+        <button class="sb-btn" onclick="loadTpl('qprd')">⚡ Quick PRD</button>
+        <button class="sb-btn" onclick="loadTpl('prd')">📄 Full PRD</button>
+        <button class="sb-btn" onclick="loadTpl('sysprompt')">🧠 System prompt</button>
+        <button class="sb-btn" onclick="loadTpl('evals')">🧪 Eval suite</button>
+        <button class="sb-btn" onclick="loadTpl('story')">📋 User story</button>
+        <button class="sb-btn" onclick="loadTpl('journey')">🗺️ Journey map</button>
+      </div>
+      <div class="sb-divider"></div>
+      <div class="sb-section">
+        <div class="sb-label">Frameworks</div>
+        <button class="sb-btn" onclick="injectFw('rice')">📊 RICE scoring</button>
+        <button class="sb-btn" onclick="injectFw('moscow')">🏆 MoSCoW</button>
+        <button class="sb-btn" onclick="injectFw('ice')">⚡ ICE scoring</button>
+        <button class="sb-btn" onclick="injectFw('jtbd')">👤 Jobs-to-be-Done</button>
+        <button class="sb-btn" onclick="injectFw('rubric')">✅ Eval rubric</button>
+        <button class="sb-btn" onclick="injectFw('abtest')">🔬 A/B test design</button>
+      </div>
+      <div class="sb-divider"></div>
+      <div class="sb-section">
+        <div class="sb-label">Actions</div>
+        <button class="sb-btn danger" onclick="clearChat()">🗑️ Clear chat</button>
+        <button class="sb-btn blue" onclick="copyAll()">📋 Copy all output</button>
+      </div>
+    </nav>
+
+    <div id="chat-col">
+      <div id="msgs" aria-live="polite">
+        <div class="msg-row">
+          <div class="av ai">✦</div>
+          <div class="bubble ai">Hi! I'm your Senior PM assistant.
+
+I can help you write PRDs, user stories, system prompts, eval suites, journey maps, and prioritize your backlog.
+
+Use the ☰ sidebar for templates and frameworks — or pick a chip below and tell me what you're building.<button class="copy-btn" onclick="cpBubble(this)">copy</button></div>
+        </div>
+      </div>
+
+      <div id="qps">
+        <button class="qp" onclick="sendQ('Write a Quick PRD for my product')">⚡ Quick PRD</button>
+        <button class="qp" onclick="sendQ('Generate a system prompt for my AI feature')">🧠 System prompt</button>
+        <button class="qp" onclick="sendQ('Generate a complete eval suite for my AI product')">🧪 Eval suite</button>
+        <button class="qp" onclick="sendQ('Write user stories for my feature')">📋 User stories</button>
+        <button class="qp" onclick="sendQ('Map the full user journey for my product')">🗺️ Journey map</button>
+        <button class="qp" onclick="sendQ('Prioritize my feature backlog using RICE')">📊 Prioritize</button>
+      </div>
+
+      <div id="inp-row">
+        <textarea id="inp" placeholder="Type your prompt here..." rows="1"></textarea>
+        <span class="hint">Shift+Enter to wrap</span>
+        <button id="send-btn" onclick="doSend()" aria-label="Send">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+      <div id="export-bar">
+        <span class="exp-label">↗ Export last output to:</span>
+        <button class="exp-btn" onclick="expTo('copy')">📋 Copy</button>
+        <button class="exp-btn" onclick="expTo('chatgpt')">ChatGPT</button>
+        <button class="exp-btn" onclick="expTo('gemini')">Gemini</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ═══ CANVAS ANIMATION ═══ */
+(function(){
+  var canvas=document.getElementById('heroCanvas');
+  var ctx=canvas.getContext('2d');
+  var W,H,pos={x:0,y:0},lines=[],f;
+  var E={friction:0.5,trails:70,size:45,dampening:0.025,tension:0.99};
+
+  function Osc(p){this.phase=p.phase||0;this.offset=p.offset||0;this.frequency=p.frequency||0.001;this.amplitude=p.amplitude||1}
+  Osc.prototype.update=function(){this.phase+=this.frequency;return this.offset+Math.sin(this.phase)*this.amplitude};
+
+  function Node(){this.x=0;this.y=0;this.vx=0;this.vy=0}
+
+  function Line(sp){
+    this.spring=sp+.1*Math.random()-.05;
+    this.friction=E.friction+.01*Math.random()-.005;
+    this.nodes=[];
+    for(var i=0;i<E.size;i++){var n=new Node();n.x=pos.x;n.y=pos.y;this.nodes.push(n)}
+  }
+  Line.prototype.update=function(){
+    var sp=this.spring,t=this.nodes[0];
+    t.vx+=(pos.x-t.x)*sp;t.vy+=(pos.y-t.y)*sp;
+    for(var i=0;i<this.nodes.length;i++){
+      t=this.nodes[i];
+      if(i>0){var n=this.nodes[i-1];t.vx+=(n.x-t.x)*sp;t.vy+=(n.y-t.y)*sp;t.vx+=n.vx*E.dampening;t.vy+=n.vy*E.dampening}
+      t.vx*=this.friction;t.vy*=this.friction;t.x+=t.vx;t.y+=t.vy;sp*=E.tension;
+    }
+  };
+  Line.prototype.draw=function(){
+    var x=this.nodes[0].x,y=this.nodes[0].y;
+    ctx.beginPath();ctx.moveTo(x,y);
+    for(var i=1;i<this.nodes.length-2;i++){
+      var a=this.nodes[i],b=this.nodes[i+1];
+      x=.5*(a.x+b.x);y=.5*(a.y+b.y);
+      ctx.quadraticCurveTo(a.x,a.y,x,y);
+    }
+    var la=this.nodes[this.nodes.length-2],lb=this.nodes[this.nodes.length-1];
+    ctx.quadraticCurveTo(la.x,la.y,lb.x,lb.y);
+    ctx.stroke();ctx.closePath();
+  };
+
+  function initLines(){lines=[];for(var i=0;i<E.trails;i++)lines.push(new Line(.45+(i/E.trails)*.025))}
+  function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight}
+  function render(){
+    ctx.globalCompositeOperation='source-over';
+    ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle='hsla('+Math.round(f.update())+',100%,50%,0.022)';
+    ctx.lineWidth=10;
+    lines.forEach(function(l){l.update();l.draw()});
+    requestAnimationFrame(render);
+  }
+
+  resize();
+  f=new Osc({phase:Math.random()*2*Math.PI,amplitude:85,frequency:.0015,offset:285});
+  pos.x=W/2;pos.y=H/2;
+  initLines();render();
+
+  document.getElementById('hero').addEventListener('mousemove',function(e){pos.x=e.clientX;pos.y=e.clientY});
+  document.getElementById('hero').addEventListener('touchmove',function(e){pos.x=e.touches[0].pageX;pos.y=e.touches[0].pageY},{passive:true});
+  window.addEventListener('resize',resize);
+})();
+
+/* ═══ OPEN DASHBOARD ═══ */
+function openDashboard(){
+  document.getElementById('hero').classList.add('slide-away');
+  document.getElementById('dashboard').classList.add('slide-in');
+}
+
+/* ═══ SIDEBAR ═══ */
+var sbOpen=true;
+function toggleSidebar(){
+  sbOpen=!sbOpen;
+  document.getElementById('sidebar').classList.toggle('closed',!sbOpen);
+}
+
+/* ═══ TEMPLATES & FRAMEWORKS ═══ */
+var TPLS={
+  qprd:"I want a Quick PRD for:\n\nProduct: [what your product does]\nFeature: [feature name + description]\nProblem: [user problem]\nTarget users: [who]\nConstraint: [timeline / tech / scope]",
+  prd:"Write a detailed PRD for:\n\nFeature Name: \nProduct context: \nProblem statement: \nTarget users: \nGoals / success metrics: \nOut of scope: \nOpen questions: ",
+  sysprompt:"Help me write a system prompt for:\n\nWhat it does: \nEnd users: \nBusiness rules: \nTone & style: \nKey constraints: \nFallback behavior: ",
+  evals:"Generate an eval suite for:\n\nProduct / feature: \nWhat the AI outputs: \nQuality criteria: \nEval types needed: [assertions / rubric / golden dataset / A/B / LLM-as-Judge]",
+  story:"Generate user stories for:\n\nFeature: \nUser type: \nGoal: \nAcceptance constraints: ",
+  journey:"Create a user journey map for:\n\nProduct: \nPersona: \nJourney scope: \nKnown pain points: "
+};
+var FWS={
+  rice:"Apply RICE to my features:\nScore = (Reach × Impact × Confidence) / Effort\n\nFeatures:\n1. \n2. \n3. ",
+  moscow:"Apply MoSCoW to my feature list:\n(Must / Should / Could / Won't have)\n\nFeatures:\n1. \n2. \n3. ",
+  ice:"Apply ICE scoring (Impact × Confidence × Ease, each 1-10):\n\nFeatures:\n1. \n2. ",
+  jtbd:"Apply Jobs-to-be-Done:\n'When I [situation], I want to [motivation], so I can [outcome]'\n\nMy product / users: ",
+  rubric:"Create a 5-criteria eval rubric (score 1-5 each):\n\nAI feature outputs: \nMost critical quality dimension: ",
+  abtest:"Design an A/B test:\nHypothesis: 'We believe [change] will [metric] because [reason]'\n\nControl (A): \nTreatment (B): \nPrimary metric: \nDuration: \nMy AI feature: "
+};
+function loadTpl(k){document.getElementById('inp').value=TPLS[k]||'';document.getElementById('inp').focus()}
+function injectFw(k){document.getElementById('inp').value=FWS[k]||'';document.getElementById('inp').focus()}
+
+/* ═══ CHAT ═══ */
+var SYSTEM=`You are an expert Senior Product Manager assistant with 15+ years at top tech companies. Help PMs and founders with PRDs, user stories, journey maps, system prompts, AI evaluation frameworks, and prioritization. Use frameworks like RICE, MoSCoW, JTBD. Be structured, concise, and produce well-formatted, actionable content. English only.`;
+var history=[],lastBot='',busy=false;
+
+function addRow(role,text){
+  var msgs=document.getElementById('msgs');
+  var row=document.createElement('div');
+  row.className='msg-row'+(role==='user'?' user':'');
+  var av=document.createElement('div');
+  av.className='av '+role;
+  av.textContent=role==='ai'?'✦':'↑';
+  var bub=document.createElement('div');
+  bub.className='bubble '+role;
+  bub.textContent=text;
+  if(role==='ai'){
+    lastBot=text;
+    var cb=document.createElement('button');
+    cb.className='copy-btn';cb.textContent='copy';
+    cb.onclick=function(){navigator.clipboard.writeText(text).then(function(){cb.textContent='copied!';setTimeout(function(){cb.textContent='copy'},1500)})};
+    bub.appendChild(cb);
+  }
+  row.appendChild(av);row.appendChild(bub);
+  msgs.appendChild(row);msgs.scrollTop=msgs.scrollHeight;
+}
+
+function addLoader(){
+  var msgs=document.getElementById('msgs');
+  var row=document.createElement('div');row.className='msg-row';
+  var av=document.createElement('div');av.className='av ai';av.textContent='✦';
+  var bub=document.createElement('div');bub.className='bubble ai';
+  bub.innerHTML='<div class="typing-dots"><span></span><span></span><span></span></div>';
+  row.appendChild(av);row.appendChild(bub);msgs.appendChild(row);
+  msgs.scrollTop=msgs.scrollHeight;return row;
+}
+
+function cpBubble(btn){
+  var t=btn.parentElement.childNodes[0].textContent;
+  navigator.clipboard.writeText(t).then(function(){btn.textContent='copied!';setTimeout(function(){btn.textContent='copy'},1500)});
+}
+
+async function doSend(){
+  if(busy)return;
+  var inp=document.getElementById('inp');
+  var text=inp.value.trim();if(!text)return;
+  inp.value='';inp.style.height='auto';
+  busy=true;document.getElementById('send-btn').disabled=true;
+  addRow('user',text);
+  history.push({role:'user',content:text});
+  var loader=addLoader();
+  try{
+    var res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYSTEM,messages:history})
+    });
+    var data=await res.json();
+    loader.remove();
+    var reply=(data.content&&data.content[0])?data.content[0].text:'Something went wrong. Please try again.';
+    history.push({role:'assistant',content:reply});
+    addRow('ai',reply);
+  }catch(e){loader.remove();addRow('ai','Network error. Please try again.')}
+  busy=false;document.getElementById('send-btn').disabled=false;
+}
+
+function sendQ(t){document.getElementById('inp').value=t;doSend()}
+
+function clearChat(){
+  history=[];lastBot='';
+  var msgs=document.getElementById('msgs');msgs.innerHTML='';
+  addRow('ai','Chat cleared. What are we building?');
+}
+function copyAll(){
+  var t=Array.from(document.querySelectorAll('.bubble.ai')).map(function(el){return el.childNodes[0].textContent}).join('\n\n---\n\n');
+  navigator.clipboard.writeText(t).then(function(){alert('All output copied!')});
+}
+function expTo(dest){
+  if(!lastBot){alert('Generate something first!');return}
+  if(dest==='chatgpt')window.open('https://chatgpt.com');
+  else if(dest==='gemini')window.open('https://gemini.google.com/app');
+  else navigator.clipboard.writeText(lastBot).then(function(){alert('Copied! Paste into any AI tool.')});
+}
+
+var inp=document.getElementById('inp');
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();doSend()}});
+inp.addEventListener('input',function(){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,108)+'px'});
+</script>
+</body>
+</html>

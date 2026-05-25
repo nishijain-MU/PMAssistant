@@ -1,0 +1,642 @@
+{
+  "name": "PM Assistant – Figma Prototype",
+  "version": "1.0",
+  "description": "2-screen prototype: Hero Landing + Dashboard. Use with Figma HTML-to-Design plugin or paste frame specs manually.",
+  "canvas": {
+    "background": "#1E1E1E"
+  },
+  "colorStyles": {
+    "bg/hero": "#050510",
+    "bg/dashboard": "#0A0A18",
+    "bg/sidebar": "#07071A",
+    "bg/topbar": "#0A0A18",
+    "text/primary": "#FFFFFF",
+    "text/secondary": "rgba(255,255,255,0.38)",
+    "text/muted": "rgba(255,255,255,0.20)",
+    "text/placeholder": "rgba(255,255,255,0.18)",
+    "accent/blue": "#378ADD",
+    "accent/blue-light": "#85B7EB",
+    "accent/blue-dim": "rgba(56,132,220,0.14)",
+    "border/default": "rgba(255,255,255,0.07)",
+    "border/subtle": "rgba(255,255,255,0.06)",
+    "border/blue": "rgba(56,132,220,0.20)",
+    "danger/text": "rgba(248,113,113,0.50)",
+    "info/text": "rgba(96,165,250,0.50)"
+  },
+  "textStyles": {
+    "Hero/Title": { "fontFamily": "Inter", "fontWeight": 700, "fontSize": 96, "letterSpacing": -5, "lineHeight": "95%", "color": "#FFFFFF" },
+    "Hero/Subtitle": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 17, "lineHeight": "165%", "color": "rgba(255,255,255,0.38)" },
+    "Hero/ButtonPrimary": { "fontFamily": "Inter", "fontWeight": 600, "fontSize": 15, "letterSpacing": -0.2, "color": "#050510" },
+    "Hero/ButtonOutline": { "fontFamily": "Inter", "fontWeight": 500, "fontSize": 15, "letterSpacing": -0.2, "color": "rgba(255,255,255,0.55)" },
+    "Dashboard/LogoText": { "fontFamily": "Inter", "fontWeight": 600, "fontSize": 14, "letterSpacing": -0.4, "color": "#FFFFFF" },
+    "Dashboard/SidebarLabel": { "fontFamily": "Inter", "fontWeight": 600, "fontSize": 9, "letterSpacing": "0.1em", "color": "rgba(255,255,255,0.20)", "textTransform": "uppercase" },
+    "Dashboard/SidebarItem": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 12, "color": "rgba(255,255,255,0.40)" },
+    "Dashboard/Badge": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 9, "color": "#85B7EB" },
+    "Chat/BubbleText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 13, "lineHeight": "170%", "color": "rgba(255,255,255,0.78)" },
+    "Chat/UserText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 13, "lineHeight": "170%", "color": "#B5D4F4" },
+    "Chat/ChipText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 11, "color": "rgba(255,255,255,0.40)" },
+    "Chat/HintText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 10, "color": "rgba(255,255,255,0.15)" },
+    "Chat/InputText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 13, "color": "rgba(255,255,255,0.85)" },
+    "Export/Label": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 11, "color": "rgba(255,255,255,0.18)" },
+    "Export/BtnText": { "fontFamily": "Inter", "fontWeight": 400, "fontSize": 11, "color": "rgba(255,255,255,0.30)" }
+  },
+  "frames": [
+    {
+      "id": "frame_01_hero",
+      "name": "01 – Hero Landing",
+      "width": 1440,
+      "height": 900,
+      "background": "#050510",
+      "note": "This is the landing screen. Canvas animation is a rainbow sine-wave trail that responds to mouse. Represent as a dark bg with subtle gradient lines in Figma.",
+      "layers": [
+        {
+          "id": "hero_bg",
+          "name": "Background",
+          "type": "RECTANGLE",
+          "x": 0, "y": 0, "w": 1440, "h": 900,
+          "fill": "#050510",
+          "note": "Base background. Add very subtle radial gradient from center: rgba(56,132,220,0.04) at center to transparent."
+        },
+        {
+          "id": "hero_canvas_placeholder",
+          "name": "Canvas Animation [Placeholder]",
+          "type": "RECTANGLE",
+          "x": 0, "y": 0, "w": 1440, "h": 900,
+          "fill": "transparent",
+          "note": "In real app: rainbow trail canvas animation. In Figma: add a few diagonal coloured lines (hue-shifted: pink/cyan/green) at low opacity ~5% to suggest the effect. Group and label 'Canvas Animation'."
+        },
+        {
+          "id": "hero_content",
+          "name": "Hero Content",
+          "type": "FRAME",
+          "x": 520, "y": 310,
+          "w": 400, "h": 280,
+          "layout": "AUTO",
+          "direction": "VERTICAL",
+          "itemSpacing": 0,
+          "alignment": "CENTER",
+          "children": [
+            {
+              "id": "hero_title",
+              "name": "PM Assistant",
+              "type": "TEXT",
+              "textStyle": "Hero/Title",
+              "content": "PM Assistant",
+              "w": 400,
+              "align": "CENTER",
+              "note": "fontSize 96, weight 700, letterSpacing -5px. Centered."
+            },
+            {
+              "id": "hero_sub",
+              "name": "Subtitle",
+              "type": "TEXT",
+              "textStyle": "Hero/Subtitle",
+              "content": "Your AI workspace for PRDs, user stories,\nsystem prompts, and evals.",
+              "w": 400,
+              "marginTop": 22,
+              "align": "CENTER"
+            },
+            {
+              "id": "hero_cta_group",
+              "name": "CTA Buttons",
+              "type": "FRAME",
+              "layout": "AUTO",
+              "direction": "HORIZONTAL",
+              "itemSpacing": 12,
+              "marginTop": 40,
+              "alignment": "CENTER",
+              "children": [
+                {
+                  "id": "btn_primary",
+                  "name": "Button / Open dashboard",
+                  "type": "COMPONENT",
+                  "w": 172, "h": 50,
+                  "cornerRadius": 99,
+                  "fill": "#FFFFFF",
+                  "label": "Open dashboard",
+                  "labelStyle": "Hero/ButtonPrimary",
+                  "padding": "13px 32px",
+                  "interaction": {
+                    "trigger": "ON_CLICK",
+                    "action": "NAVIGATE",
+                    "destination": "frame_02_dashboard",
+                    "transition": "SLIDE_UP",
+                    "duration": 750,
+                    "easing": "CUSTOM_CUBIC_BEZIER",
+                    "bezier": [0.76, 0, 0.24, 1]
+                  }
+                },
+                {
+                  "id": "btn_outline",
+                  "name": "Button / See how it works",
+                  "type": "COMPONENT",
+                  "w": 172, "h": 50,
+                  "cornerRadius": 99,
+                  "fill": "transparent",
+                  "stroke": "rgba(255,255,255,0.18)",
+                  "strokeWidth": 1,
+                  "label": "See how it works",
+                  "labelStyle": "Hero/ButtonOutline",
+                  "padding": "13px 26px",
+                  "interaction": {
+                    "trigger": "ON_CLICK",
+                    "action": "NAVIGATE",
+                    "destination": "frame_02_dashboard",
+                    "transition": "SLIDE_UP",
+                    "duration": 750,
+                    "easing": "CUSTOM_CUBIC_BEZIER",
+                    "bezier": [0.76, 0, 0.24, 1]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame_02_dashboard",
+      "name": "02 – Dashboard (Sidebar Open)",
+      "width": 1440,
+      "height": 900,
+      "background": "#0A0A18",
+      "note": "Main dashboard screen. Sidebar visible (220px). Topbar 52px. Chat panel fills remaining width.",
+      "layers": [
+        {
+          "id": "db_topbar",
+          "name": "Topbar",
+          "type": "FRAME",
+          "x": 0, "y": 0, "w": 1440, "h": 52,
+          "fill": "#0A0A18",
+          "borderBottom": { "color": "rgba(255,255,255,0.07)", "width": 1 },
+          "layout": "AUTO",
+          "direction": "HORIZONTAL",
+          "alignment": "CENTER",
+          "padding": "0 20px",
+          "itemSpacing": 0,
+          "children": [
+            {
+              "id": "hamburger_btn",
+              "name": "Hamburger Button",
+              "type": "COMPONENT",
+              "w": 32, "h": 32,
+              "cornerRadius": 8,
+              "fill": "transparent",
+              "stroke": "rgba(255,255,255,0.10)",
+              "strokeWidth": 1,
+              "iconContent": "3-line menu icon, centered, 15×15, stroke #FFFFFF 88%",
+              "interaction": {
+                "trigger": "ON_CLICK",
+                "action": "NAVIGATE",
+                "destination": "frame_03_dashboard_sidebar_closed",
+                "transition": "SMART_ANIMATE",
+                "duration": 250
+              }
+            },
+            {
+              "id": "logo",
+              "name": "Logo",
+              "type": "FRAME",
+              "layout": "AUTO",
+              "direction": "HORIZONTAL",
+              "itemSpacing": 4,
+              "marginLeft": 12,
+              "children": [
+                { "type": "TEXT", "content": "PM", "style": "Dashboard/LogoText" },
+                { "type": "TEXT", "content": " Assistant", "style": "Dashboard/LogoText", "color": "rgba(255,255,255,0.30)" },
+                {
+                  "type": "FRAME",
+                  "name": "v2 Badge",
+                  "w": 28, "h": 18,
+                  "cornerRadius": 99,
+                  "fill": "rgba(56,132,220,0.20)",
+                  "marginLeft": 7,
+                  "child": { "type": "TEXT", "content": "v2", "style": "Dashboard/Badge" }
+                }
+              ]
+            },
+            { "type": "SPACER", "name": "Spacer", "flexGrow": 1 },
+            {
+              "id": "topbar_right",
+              "name": "Topbar Right",
+              "type": "FRAME",
+              "layout": "AUTO",
+              "direction": "HORIZONTAL",
+              "itemSpacing": 8,
+              "alignment": "CENTER",
+              "children": [
+                {
+                  "name": "Settings Button",
+                  "type": "COMPONENT",
+                  "w": 32, "h": 32,
+                  "cornerRadius": 8,
+                  "fill": "transparent",
+                  "stroke": "rgba(255,255,255,0.08)",
+                  "strokeWidth": 1,
+                  "iconContent": "Settings gear icon 14×14 stroke #FFFFFF 56%"
+                },
+                {
+                  "name": "Avatar",
+                  "type": "COMPONENT",
+                  "w": 30, "h": 30,
+                  "cornerRadius": 15,
+                  "fill": "rgba(56,132,220,0.20)",
+                  "stroke": "rgba(56,132,220,0.30)",
+                  "strokeWidth": 1,
+                  "label": "PM",
+                  "labelStyle": { "fontSize": 11, "fontWeight": 600, "color": "#85B7EB" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "db_shell",
+          "name": "Shell",
+          "type": "FRAME",
+          "x": 0, "y": 52, "w": 1440, "h": 848,
+          "layout": "AUTO",
+          "direction": "HORIZONTAL",
+          "itemSpacing": 0,
+          "children": [
+            {
+              "id": "sidebar",
+              "name": "Sidebar",
+              "type": "FRAME",
+              "w": 220, "h": 848,
+              "fill": "#07071A",
+              "borderRight": { "color": "rgba(255,255,255,0.06)", "width": 1 },
+              "padding": "14px 0",
+              "layout": "AUTO",
+              "direction": "VERTICAL",
+              "itemSpacing": 0,
+              "children": [
+                {
+                  "name": "Section – Templates",
+                  "type": "FRAME",
+                  "layout": "AUTO",
+                  "direction": "VERTICAL",
+                  "itemSpacing": 2,
+                  "padding": "0 10px 14px",
+                  "children": [
+                    { "type": "TEXT", "content": "TEMPLATES", "style": "Dashboard/SidebarLabel" },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "⚡ Quick PRD", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8, "fill": "transparent", "hoverFill": "rgba(255,255,255,0.05)" },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "📄 Full PRD", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "🧠 System prompt", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "🧪 Eval suite", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "📋 User story", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "🗺️ Journey map", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 }
+                  ]
+                },
+                { "type": "RECTANGLE", "name": "Divider", "w": 200, "h": 1, "fill": "rgba(255,255,255,0.05)", "margin": "0 10px" },
+                {
+                  "name": "Section – Frameworks",
+                  "type": "FRAME",
+                  "layout": "AUTO",
+                  "direction": "VERTICAL",
+                  "itemSpacing": 2,
+                  "padding": "14px 10px",
+                  "children": [
+                    { "type": "TEXT", "content": "FRAMEWORKS", "style": "Dashboard/SidebarLabel" },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "📊 RICE scoring", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "🏆 MoSCoW", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "⚡ ICE scoring", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "👤 Jobs-to-be-Done", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "✅ Eval rubric", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 },
+                    { "type": "COMPONENT", "name": "SidebarItem", "label": "🔬 A/B test design", "style": "Dashboard/SidebarItem", "h": 32, "cornerRadius": 8 }
+                  ]
+                },
+                { "type": "RECTANGLE", "name": "Divider", "w": 200, "h": 1, "fill": "rgba(255,255,255,0.05)", "margin": "0 10px" },
+                {
+                  "name": "Section – Actions",
+                  "type": "FRAME",
+                  "layout": "AUTO",
+                  "direction": "VERTICAL",
+                  "itemSpacing": 2,
+                  "padding": "14px 10px",
+                  "children": [
+                    { "type": "TEXT", "content": "ACTIONS", "style": "Dashboard/SidebarLabel" },
+                    { "type": "COMPONENT", "name": "SidebarItem Danger", "label": "🗑️ Clear chat", "h": 32, "cornerRadius": 8, "color": "rgba(248,113,113,0.50)" },
+                    { "type": "COMPONENT", "name": "SidebarItem Blue", "label": "📋 Copy all output", "h": 32, "cornerRadius": 8, "color": "rgba(96,165,250,0.50)" }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "chat_col",
+              "name": "Chat Column",
+              "type": "FRAME",
+              "w": 1220, "h": 848,
+              "layout": "AUTO",
+              "direction": "VERTICAL",
+              "itemSpacing": 0,
+              "children": [
+                {
+                  "name": "Messages Area",
+                  "type": "FRAME",
+                  "w": 1220,
+                  "flexGrow": 1,
+                  "fill": "#0A0A18",
+                  "padding": "20px 24px",
+                  "layout": "AUTO",
+                  "direction": "VERTICAL",
+                  "itemSpacing": 14,
+                  "note": "Scrollable area. Contains message rows.",
+                  "children": [
+                    {
+                      "name": "Message Row – AI (Welcome)",
+                      "type": "FRAME",
+                      "layout": "AUTO",
+                      "direction": "HORIZONTAL",
+                      "itemSpacing": 10,
+                      "alignment": "TOP",
+                      "children": [
+                        {
+                          "name": "AI Avatar",
+                          "type": "COMPONENT",
+                          "w": 28, "h": 28,
+                          "cornerRadius": 8,
+                          "fill": "rgba(56,132,220,0.12)",
+                          "stroke": "rgba(56,132,220,0.20)",
+                          "strokeWidth": 1,
+                          "label": "✦",
+                          "labelStyle": { "fontSize": 12, "color": "#85B7EB" }
+                        },
+                        {
+                          "name": "AI Bubble",
+                          "type": "FRAME",
+                          "maxW": 860,
+                          "cornerRadius": "4px 12px 12px 12px",
+                          "fill": "rgba(255,255,255,0.04)",
+                          "stroke": "rgba(255,255,255,0.07)",
+                          "strokeWidth": 1,
+                          "padding": "11px 15px",
+                          "child": {
+                            "type": "TEXT",
+                            "style": "Chat/BubbleText",
+                            "content": "Hi! I'm your Senior PM assistant.\n\nI can help you write PRDs, user stories, system prompts, eval suites, journey maps, and prioritize your backlog.\n\nUse the ☰ sidebar for templates and frameworks — or pick a chip below and tell me what you're building."
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "name": "Message Row – User (Example)",
+                      "type": "FRAME",
+                      "layout": "AUTO",
+                      "direction": "HORIZONTAL_REVERSE",
+                      "itemSpacing": 10,
+                      "alignment": "TOP",
+                      "children": [
+                        {
+                          "name": "User Avatar",
+                          "type": "COMPONENT",
+                          "w": 28, "h": 28,
+                          "cornerRadius": 8,
+                          "fill": "rgba(255,255,255,0.06)",
+                          "stroke": "rgba(255,255,255,0.10)",
+                          "strokeWidth": 1,
+                          "label": "↑",
+                          "labelStyle": { "fontSize": 12, "color": "rgba(255,255,255,0.40)" }
+                        },
+                        {
+                          "name": "User Bubble",
+                          "type": "FRAME",
+                          "maxW": 860,
+                          "cornerRadius": "12px 4px 12px 12px",
+                          "fill": "rgba(56,132,220,0.14)",
+                          "stroke": "rgba(56,132,220,0.20)",
+                          "strokeWidth": 1,
+                          "padding": "11px 15px",
+                          "child": {
+                            "type": "TEXT",
+                            "style": "Chat/UserText",
+                            "content": "Write a Quick PRD for a Smart Notifications feature in our mobile app."
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "Quick Prompt Chips",
+                  "type": "FRAME",
+                  "w": 1220,
+                  "h": "AUTO",
+                  "padding": "0 24px 10px",
+                  "layout": "AUTO",
+                  "direction": "HORIZONTAL",
+                  "itemSpacing": 6,
+                  "wrap": true,
+                  "children": [
+                    { "name": "Chip", "type": "COMPONENT", "label": "⚡ Quick PRD", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" },
+                    { "name": "Chip", "type": "COMPONENT", "label": "🧠 System prompt", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" },
+                    { "name": "Chip", "type": "COMPONENT", "label": "🧪 Eval suite", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" },
+                    { "name": "Chip", "type": "COMPONENT", "label": "📋 User stories", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" },
+                    { "name": "Chip", "type": "COMPONENT", "label": "🗺️ Journey map", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" },
+                    { "name": "Chip", "type": "COMPONENT", "label": "📊 Prioritize", "style": "Chat/ChipText", "cornerRadius": 99, "fill": "rgba(255,255,255,0.03)", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "5px 11px" }
+                  ]
+                },
+                {
+                  "name": "Input Row",
+                  "type": "FRAME",
+                  "w": 1220,
+                  "h": 64,
+                  "padding": "10px 24px 12px",
+                  "borderTop": { "color": "rgba(255,255,255,0.06)", "width": 1 },
+                  "layout": "AUTO",
+                  "direction": "HORIZONTAL",
+                  "itemSpacing": 8,
+                  "alignment": "BOTTOM",
+                  "children": [
+                    {
+                      "name": "Text Input",
+                      "type": "COMPONENT",
+                      "flexGrow": 1,
+                      "h": 44,
+                      "cornerRadius": 12,
+                      "fill": "rgba(255,255,255,0.04)",
+                      "stroke": "rgba(255,255,255,0.09)",
+                      "strokeWidth": 1,
+                      "padding": "10px 14px",
+                      "placeholder": "Type your prompt here...",
+                      "placeholderStyle": "Chat/InputText"
+                    },
+                    { "name": "Hint text", "type": "TEXT", "content": "Shift+Enter to wrap", "style": "Chat/HintText", "w": 90, "h": 44, "align": "BOTTOM" },
+                    {
+                      "name": "Send Button",
+                      "type": "COMPONENT",
+                      "w": 42, "h": 42,
+                      "cornerRadius": 10,
+                      "fill": "rgba(56,132,220,0.85)",
+                      "iconContent": "Send/arrow icon 16×16 white",
+                      "interaction": {
+                        "trigger": "ON_CLICK",
+                        "action": "NAVIGATE",
+                        "destination": "frame_04_dashboard_with_reply",
+                        "transition": "SMART_ANIMATE",
+                        "duration": 350
+                      }
+                    }
+                  ]
+                },
+                {
+                  "name": "Export Bar",
+                  "type": "FRAME",
+                  "w": 1220,
+                  "h": 40,
+                  "fill": "#07071A",
+                  "borderTop": { "color": "rgba(255,255,255,0.05)", "width": 1 },
+                  "padding": "8px 24px",
+                  "layout": "AUTO",
+                  "direction": "HORIZONTAL",
+                  "itemSpacing": 6,
+                  "alignment": "CENTER",
+                  "children": [
+                    { "type": "TEXT", "content": "↗ Export last output to:", "style": "Export/Label", "flexGrow": 1 },
+                    { "name": "Exp Btn", "type": "COMPONENT", "label": "📋 Copy", "style": "Export/BtnText", "cornerRadius": 6, "fill": "transparent", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "4px 11px" },
+                    { "name": "Exp Btn", "type": "COMPONENT", "label": "ChatGPT", "style": "Export/BtnText", "cornerRadius": 6, "fill": "transparent", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "4px 11px" },
+                    { "name": "Exp Btn", "type": "COMPONENT", "label": "Gemini", "style": "Export/BtnText", "cornerRadius": 6, "fill": "transparent", "stroke": "rgba(255,255,255,0.09)", "strokeWidth": 1, "padding": "4px 11px" }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frame_03_dashboard_sidebar_closed",
+      "name": "03 – Dashboard (Sidebar Closed)",
+      "width": 1440,
+      "height": 900,
+      "background": "#0A0A18",
+      "note": "Same as frame 02 but sidebar has margin-left: -220px (off-screen). Chat column fills full width. Used for hamburger interaction.",
+      "diff_from_frame_02": {
+        "sidebar": { "marginLeft": -220 },
+        "chat_col": { "w": 1440 }
+      }
+    },
+    {
+      "id": "frame_04_dashboard_with_reply",
+      "name": "04 – Dashboard (AI Reply Visible)",
+      "width": 1440,
+      "height": 900,
+      "background": "#0A0A18",
+      "note": "Same as frame 02 with an additional AI reply bubble below the user message. Typing dots shown as intermediate state.",
+      "extra_messages": [
+        {
+          "role": "user",
+          "content": "Write a Quick PRD for a Smart Notifications feature in our mobile app."
+        },
+        {
+          "role": "ai",
+          "content": "# Smart Notifications\n\n## Requirement Description\nAllow the app to send intelligent, context-aware push notifications based on user behaviour and preferences.\n\n## Overview\nUsers miss important updates because the current notification system is static and not personalised...\n[continues]"
+        }
+      ]
+    }
+  ],
+  "prototype": {
+    "startFrame": "frame_01_hero",
+    "connections": [
+      {
+        "from": "frame_01_hero",
+        "trigger": "btn_primary → ON_CLICK",
+        "to": "frame_02_dashboard",
+        "animation": "SLIDE_UP",
+        "duration": 750,
+        "easing": "EASE_IN_OUT",
+        "note": "Hero slides up, dashboard slides up underneath it simultaneously"
+      },
+      {
+        "from": "frame_01_hero",
+        "trigger": "btn_outline → ON_CLICK",
+        "to": "frame_02_dashboard",
+        "animation": "SLIDE_UP",
+        "duration": 750,
+        "easing": "EASE_IN_OUT"
+      },
+      {
+        "from": "frame_02_dashboard",
+        "trigger": "hamburger_btn → ON_CLICK",
+        "to": "frame_03_dashboard_sidebar_closed",
+        "animation": "SMART_ANIMATE",
+        "duration": 250,
+        "easing": "EASE_OUT"
+      },
+      {
+        "from": "frame_03_dashboard_sidebar_closed",
+        "trigger": "hamburger_btn → ON_CLICK",
+        "to": "frame_02_dashboard",
+        "animation": "SMART_ANIMATE",
+        "duration": 250,
+        "easing": "EASE_OUT"
+      },
+      {
+        "from": "frame_02_dashboard",
+        "trigger": "send_btn → ON_CLICK",
+        "to": "frame_04_dashboard_with_reply",
+        "animation": "SMART_ANIMATE",
+        "duration": 350,
+        "easing": "EASE_OUT"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Button/Primary",
+      "variants": ["Default", "Hover"],
+      "props": { "fill": "#FFFFFF", "cornerRadius": 99, "padding": "13px 32px", "labelStyle": "Hero/ButtonPrimary" }
+    },
+    {
+      "name": "Button/Outline",
+      "variants": ["Default", "Hover"],
+      "props": { "fill": "transparent", "stroke": "rgba(255,255,255,0.18)", "cornerRadius": 99, "padding": "13px 26px", "labelStyle": "Hero/ButtonOutline" }
+    },
+    {
+      "name": "SidebarItem",
+      "variants": ["Default", "Hover", "Danger", "Blue"],
+      "props": { "h": 32, "cornerRadius": 8, "padding": "7px 10px", "labelStyle": "Dashboard/SidebarItem" }
+    },
+    {
+      "name": "QuickChip",
+      "variants": ["Default", "Hover"],
+      "props": { "cornerRadius": 99, "padding": "5px 11px", "stroke": "rgba(255,255,255,0.09)", "labelStyle": "Chat/ChipText" }
+    },
+    {
+      "name": "Avatar/AI",
+      "props": { "w": 28, "h": 28, "cornerRadius": 8, "fill": "rgba(56,132,220,0.12)", "stroke": "rgba(56,132,220,0.20)" }
+    },
+    {
+      "name": "Avatar/User",
+      "props": { "w": 28, "h": 28, "cornerRadius": 8, "fill": "rgba(255,255,255,0.06)", "stroke": "rgba(255,255,255,0.10)" }
+    },
+    {
+      "name": "Bubble/AI",
+      "props": { "cornerRadius": "4px 12px 12px 12px", "fill": "rgba(255,255,255,0.04)", "stroke": "rgba(255,255,255,0.07)", "maxW": 860, "padding": "11px 15px" }
+    },
+    {
+      "name": "Bubble/User",
+      "props": { "cornerRadius": "12px 4px 12px 12px", "fill": "rgba(56,132,220,0.14)", "stroke": "rgba(56,132,220,0.20)", "maxW": 860, "padding": "11px 15px" }
+    },
+    {
+      "name": "IconButton",
+      "props": { "w": 32, "h": 32, "cornerRadius": 8, "fill": "transparent", "stroke": "rgba(255,255,255,0.08)" }
+    },
+    {
+      "name": "ExportButton",
+      "props": { "cornerRadius": 6, "fill": "transparent", "stroke": "rgba(255,255,255,0.09)", "padding": "4px 11px", "labelStyle": "Export/BtnText" }
+    }
+  ],
+  "figma_setup_instructions": {
+    "step1": "Open Figma → New File → Rename to 'PM Assistant Prototype'",
+    "step2": "Set canvas background to #1E1E1E (Figma default dark canvas)",
+    "step3": "Install 'HTML to Design' plugin by Locofy or 'Figma to Code' — paste the HTML file URL or upload directly",
+    "step4": "Manually create 4 frames at 1440×900: 01-Hero, 02-Dashboard-SidebarOpen, 03-Dashboard-SidebarClosed, 04-Dashboard-WithReply",
+    "step5": "Apply all color styles from colorStyles block above via Figma Local Styles",
+    "step6": "Apply all text styles from textStyles block via Figma Local Styles (use Inter from Google Fonts — already loaded in Figma)",
+    "step7": "Build components listed in 'components' array as Figma Components with variants",
+    "step8": "Set up prototype connections listed in 'prototype.connections' using Figma Prototype panel",
+    "step9": "For the hero canvas animation: place a dark rectangle (#050510) full bleed, then layer 3-4 diagonal thin lines (2px, opacity 5-8%) in colors #FF6EC7 (pink), #00FFE5 (cyan), #7BFF6A (green) to suggest the rainbow trail effect",
+    "step10": "Use Figma Prototype → Present → Fit to Screen to preview the slide-up animation"
+  }
+}
