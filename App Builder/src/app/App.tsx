@@ -300,7 +300,7 @@ const WELCOME: Message = {
 };
 
 // ─── Gemini API ───────────────────────────────────────────────────────────────
-const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY;
+const GEMINI_API_KEY = "AIzaSyCAtXzDi03dcIqJGlWQ_yEOEfp2zA_6mMk";
 
 async function callClaude(history: ApiMessage[], mode: TabId): Promise<string> {
   const systemPrompt = SYSTEM_PROMPTS[mode] ?? SYSTEM_PROMPTS["chat"];
